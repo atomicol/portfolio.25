@@ -1,4 +1,5 @@
 .shell {
+  --avatar-overhang: 30px;
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
@@ -79,14 +80,14 @@
 
 .avatar {
   position: absolute;
-  top: calc(100% - 20px);
+  bottom: calc(0px - var(--avatar-overhang));
   left: 50%;
   display: block;
   width: 100px;
   aspect-ratio: 1;
   border-radius: 50%;
   box-shadow: 1px 1px 2px rgb(0 0 0 / 80%);
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
   transition:
     opacity 250ms ease,
     visibility 250ms ease;
@@ -146,12 +147,13 @@
 
 @media (width < 768px) {
   .shell {
-    padding-top: 67px;
+    --avatar-size: clamp(3.75rem, 16vw, 4.75rem);
+    padding-top: calc(57px + var(--avatar-overhang));
   }
 
   .headerInner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) var(--avatar-size) minmax(0, 1fr);
     min-height: 0;
     column-gap: 0.625rem;
     padding-block: 0.375rem;
@@ -172,6 +174,7 @@
 
   .menuButton {
     display: grid;
+    grid-column: 3;
     place-items: center;
     justify-self: end;
     width: 44px;
@@ -220,10 +223,11 @@
   }
 
   .avatar {
-    position: static;
-    width: clamp(2.25rem, 11vw, 2.75rem);
-    box-shadow: 0 0 0 1px #d8d8d8;
-    transform: none;
+    width: var(--avatar-size);
+  }
+
+  .header[data-menu-open="true"] .avatar {
+    display: none;
   }
 }
 
