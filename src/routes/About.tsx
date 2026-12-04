@@ -1,73 +1,58 @@
-import { Metadata } from "next";
-import personalInfo from "@/data/personal-info.json";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { personal } from "../portfolio";
+import personalInfo from "../../data/personal-info.json";
+import { Card, CardContent, CardHeader, CardTitle } from "../components/Card";
 
-export const metadata: Metadata = {
-  title: "About - Keven Hernandez",
-  description: "Learn more about Keven Hernandez's experience and skills.",
-};
+export function meta() {
+  return [
+    { title: `About Me - ${personal.fullName}` },
+    { name: "description", content: "Learn more about Keven Hernandez’s experience and skills." },
+  ];
+}
 
 export default function AboutPage() {
-  const { personal, experience, skills, achievements } = personalInfo;
+  const { experience, skills, achievements } = personalInfo;
 
   return (
     <div className="mx-auto max-w-2xl">
       <div className="mb-8">
-        <h1 className="mb-3 text-3xl font-bold tracking-tight md:text-5xl">
-          About Me
-        </h1>
-        <div className="space-y-2 text-sm leading-relaxed text-foreground/80 md:text-base">
+        <h1 className="mb-4">About Me</h1>
+        <div className="space-y-4">
           <p>
-            I&apos;m a software engineer located in the US 🇺🇸. I enjoy working
-            with scalable systems and involving math whenever I can in my
-            projects.
+            I&apos;m a software engineer based in the US 🇺🇸. I enjoy building systems that scale and
+            applying math to practical engineering problems.
           </p>
           <p>
-            My Army aviation training shaped my problem-solving approach and
-            taught me systematic troubleshooting and a great deal about
-            electricity. I also get to fly on helicopters a couple times a year.
-          </p>
-          <p>
-            Outside of work, I stay active with soccer and calisthenics
-            training.
+            My Army aviation training shaped my problem-solving approach and taught me systematic
+            troubleshooting and a great deal about electricity. I also get to fly on helicopters a
+            couple times a year.
           </p>
         </div>
       </div>
 
       {/* Experience Section */}
       <section className="mb-8">
-        <h2 className="relative mb-3 inline-block pb-2 text-2xl font-bold tracking-tight after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-2/3 after:bg-primary md:text-3xl">
-          Experience
-        </h2>
+        <h2 className="section-heading">Experience</h2>
         <div className="space-y-3">
           {experience.map((exp) => (
             <Card key={exp.id}>
               <CardHeader>
-                <div className="flex justify-between items-start">
+                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                   <div>
-                    <CardTitle className="text-xl mb-1">
-                      {exp.position}
-                    </CardTitle>
-                    <p className="text-muted-foreground font-medium">
+                    <CardTitle className="mb-1">{exp.position}</CardTitle>
+                    <p>
                       {exp.company}
-                      {"location" in exp && exp.location
-                        ? ` • ${exp.location}`
-                        : ""}
+                      {"location" in exp && exp.location ? ` • ${exp.location}` : ""}
                     </p>
                   </div>
-                  <div className="text-right">
-                    <p className="text-sm text-muted-foreground">
-                      {exp.duration}
-                    </p>
+                  <div className="sm:text-right">
+                    <p className="metadata">{exp.duration}</p>
                     {exp.current && (
-                      <span className="inline-block mt-1 text-xs bg-primary text-primary-foreground px-2 py-1 rounded">
+                      <span className="tag inline-block mt-1 bg-primary text-primary-foreground px-2 py-1 rounded">
                         Current
                       </span>
                     )}
                     {exp.partTime && (
-                      <span className="inline-block mt-1 text-xs bg-secondary text-secondary-foreground px-2 py-1 rounded">
-                        Part-time
-                      </span>
+                      <span className="tag inline-block mt-1 px-2 py-1 rounded">Part-time</span>
                     )}
                   </div>
                 </div>
@@ -75,17 +60,12 @@ export default function AboutPage() {
               <CardContent>
                 <ul className="list-disc list-inside space-y-2 mb-4">
                   {exp.description.map((item, idx) => (
-                    <li key={idx} className="text-muted-foreground">
-                      {item}
-                    </li>
+                    <li key={idx}>{item}</li>
                   ))}
                 </ul>
                 <div className="flex flex-wrap gap-2">
                   {exp.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-xs bg-accent px-2 py-1 rounded-md text-accent-foreground"
-                    >
+                    <span key={tech} className="tag px-2 py-1 rounded-md">
                       {tech}
                     </span>
                   ))}
@@ -98,21 +78,16 @@ export default function AboutPage() {
 
       {/* Skills Section */}
       <section className="mb-8">
-        <h2 className="relative mb-3 inline-block pb-2 text-2xl font-bold tracking-tight after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-2/3 after:bg-primary md:text-3xl">
-          Skills
-        </h2>
+        <h2 className="section-heading">Skills</h2>
         <Card>
           <CardContent className="pt-6">
             <div className="grid gap-6 md:grid-cols-2">
               <div>
-                <h3 className="font-semibold mb-3">Languages</h3>
+                <h3 className="mb-3">Languages</h3>
                 <div className="space-y-3">
                   {skills.languages.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="flex items-center justify-between"
-                    >
-                      <span className="text-sm font-medium">{skill.name}</span>
+                    <div key={skill.name} className="flex items-center justify-between">
+                      <span className="font-sans text-label">{skill.name}</span>
                       <div className="flex items-center gap-2">
                         <div className="flex gap-1">
                           {[1, 2, 3, 4, 5].map((dot) => (
@@ -124,23 +99,18 @@ export default function AboutPage() {
                             />
                           ))}
                         </div>
-                        <span className="text-xs text-muted-foreground ml-2">
-                          {skill.level}/5
-                        </span>
+                        <span className="metadata ml-2">{skill.level}/5</span>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
               <div>
-                <h3 className="font-semibold mb-3">Web Technologies</h3>
+                <h3 className="mb-3">Web Technologies</h3>
                 <div className="space-y-3">
                   {skills.web.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="flex items-center justify-between"
-                    >
-                      <span className="text-sm font-medium">{skill.name}</span>
+                    <div key={skill.name} className="flex items-center justify-between">
+                      <span className="font-sans text-label">{skill.name}</span>
                       <div className="flex items-center gap-2">
                         <div className="flex gap-1">
                           {[1, 2, 3, 4, 5].map((dot) => (
@@ -152,23 +122,18 @@ export default function AboutPage() {
                             />
                           ))}
                         </div>
-                        <span className="text-xs text-muted-foreground ml-2">
-                          {skill.level}/5
-                        </span>
+                        <span className="metadata ml-2">{skill.level}/5</span>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
               <div>
-                <h3 className="font-semibold mb-3">Databases</h3>
+                <h3 className="mb-3">Databases</h3>
                 <div className="space-y-3">
                   {skills.databases.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="flex items-center justify-between"
-                    >
-                      <span className="text-sm font-medium">{skill.name}</span>
+                    <div key={skill.name} className="flex items-center justify-between">
+                      <span className="font-sans text-label">{skill.name}</span>
                       <div className="flex items-center gap-2">
                         <div className="flex gap-1">
                           {[1, 2, 3, 4, 5].map((dot) => (
@@ -180,23 +145,18 @@ export default function AboutPage() {
                             />
                           ))}
                         </div>
-                        <span className="text-xs text-muted-foreground ml-2">
-                          {skill.level}/5
-                        </span>
+                        <span className="metadata ml-2">{skill.level}/5</span>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
               <div>
-                <h3 className="font-semibold mb-3">Tools & Concepts</h3>
+                <h3 className="mb-3">Tools & Concepts</h3>
                 <div className="space-y-3">
                   {[...skills.tools, ...skills.concepts].map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="flex items-center justify-between"
-                    >
-                      <span className="text-sm font-medium">{skill.name}</span>
+                    <div key={skill.name} className="flex items-center justify-between">
+                      <span className="font-sans text-label">{skill.name}</span>
                       <div className="flex items-center gap-2">
                         <div className="flex gap-1">
                           {[1, 2, 3, 4, 5].map((dot) => (
@@ -208,9 +168,7 @@ export default function AboutPage() {
                             />
                           ))}
                         </div>
-                        <span className="text-xs text-muted-foreground ml-2">
-                          {skill.level}/5
-                        </span>
+                        <span className="metadata ml-2">{skill.level}/5</span>
                       </div>
                     </div>
                   ))}
@@ -223,9 +181,7 @@ export default function AboutPage() {
 
       {/* Achievements Section */}
       <section className="mb-8">
-        <h2 className="relative mb-3 inline-block pb-2 text-2xl font-bold tracking-tight after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-2/3 after:bg-primary md:text-3xl">
-          Achievements
-        </h2>
+        <h2 className="section-heading">Achievements</h2>
         <div className="grid gap-4 md:grid-cols-2">
           {[
             { title: "Technical", items: achievements.technical },
@@ -233,17 +189,12 @@ export default function AboutPage() {
           ].map((category) => (
             <Card key={category.title} className="h-full">
               <CardHeader className="border-b border-border pb-4">
-                <CardTitle className="text-base font-semibold uppercase tracking-wider">
-                  {category.title}
-                </CardTitle>
+                <CardTitle>{category.title}</CardTitle>
               </CardHeader>
               <CardContent className="pt-5">
                 <ul className="space-y-4">
                   {category.items.map((achievement, idx) => (
-                    <li
-                      key={idx}
-                      className="border-l-2 border-primary/40 pl-4 text-sm leading-relaxed text-muted-foreground"
-                    >
+                    <li key={idx} className="border-l-2 border-primary/40 pl-4">
                       {achievement}
                     </li>
                   ))}

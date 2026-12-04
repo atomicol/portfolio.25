@@ -208,19 +208,6 @@
       "githubUrl": "https://github.com/atomicol/distributed-tasks"
     },
     {
-      "id": "fabric-nums",
-      "title": "Fabric Nums",
-      "description": "Scientific and programmer visual calculator - Command Line w/ Rust",
-      "technologies": [
-        "Go",
-        "CLI",
-        "Data Management"
-      ],
-      "category": "Tools",
-      "status": "completed",
-      "githubUrl": "https://github.com/atomicol/fabric_nums"
-    },
-    {
       "id": "opengl-testbed",
       "title": "3D OpenGL Rendering Engine",
       "description": "An OpenGL rendering experiment using modern OpenGL 3.3+",
