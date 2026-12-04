@@ -79,104 +79,25 @@ export default function AboutPage() {
       {/* Skills Section */}
       <section className="mb-8">
         <h2 className="section-heading">Skills</h2>
-        <Card>
-          <CardContent className="pt-6">
-            <div className="grid gap-6 md:grid-cols-2">
-              <div>
-                <h3 className="mb-3">Languages</h3>
-                <div className="space-y-3">
-                  {skills.languages.map((skill) => (
-                    <div key={skill.name} className="flex items-center justify-between">
-                      <span className="font-sans text-label">{skill.name}</span>
-                      <div className="flex items-center gap-2">
-                        <div className="flex gap-1">
-                          {[1, 2, 3, 4, 5].map((dot) => (
-                            <div
-                              key={dot}
-                              className={`w-2 h-2 rounded-full ${
-                                dot <= skill.level ? "bg-primary" : "bg-muted"
-                              }`}
-                            />
-                          ))}
-                        </div>
-                        <span className="metadata ml-2">{skill.level}/5</span>
-                      </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {skills.map(({ category, items }) => (
+            <Card key={category}>
+              <CardHeader>
+                <CardTitle>{category}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <dl className="space-y-2">
+                  {items.map(({ name, proficiency }) => (
+                    <div key={name} className="flex items-baseline justify-between gap-3">
+                      <dt className="font-sans text-label">{name}</dt>
+                      <dd className="metadata text-right">{proficiency}</dd>
                     </div>
                   ))}
-                </div>
-              </div>
-              <div>
-                <h3 className="mb-3">Web Technologies</h3>
-                <div className="space-y-3">
-                  {skills.web.map((skill) => (
-                    <div key={skill.name} className="flex items-center justify-between">
-                      <span className="font-sans text-label">{skill.name}</span>
-                      <div className="flex items-center gap-2">
-                        <div className="flex gap-1">
-                          {[1, 2, 3, 4, 5].map((dot) => (
-                            <div
-                              key={dot}
-                              className={`w-2 h-2 rounded-full ${
-                                dot <= skill.level ? "bg-primary" : "bg-muted"
-                              }`}
-                            />
-                          ))}
-                        </div>
-                        <span className="metadata ml-2">{skill.level}/5</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h3 className="mb-3">Databases</h3>
-                <div className="space-y-3">
-                  {skills.databases.map((skill) => (
-                    <div key={skill.name} className="flex items-center justify-between">
-                      <span className="font-sans text-label">{skill.name}</span>
-                      <div className="flex items-center gap-2">
-                        <div className="flex gap-1">
-                          {[1, 2, 3, 4, 5].map((dot) => (
-                            <div
-                              key={dot}
-                              className={`w-2 h-2 rounded-full ${
-                                dot <= skill.level ? "bg-primary" : "bg-muted"
-                              }`}
-                            />
-                          ))}
-                        </div>
-                        <span className="metadata ml-2">{skill.level}/5</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h3 className="mb-3">Tools & Concepts</h3>
-                <div className="space-y-3">
-                  {[...skills.tools, ...skills.concepts].map((skill) => (
-                    <div key={skill.name} className="flex items-center justify-between">
-                      <span className="font-sans text-label">{skill.name}</span>
-                      <div className="flex items-center gap-2">
-                        <div className="flex gap-1">
-                          {[1, 2, 3, 4, 5].map((dot) => (
-                            <div
-                              key={dot}
-                              className={`w-2 h-2 rounded-full ${
-                                dot <= skill.level ? "bg-primary" : "bg-muted"
-                              }`}
-                            />
-                          ))}
-                        </div>
-                        <span className="metadata ml-2">{skill.level}/5</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+                </dl>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       </section>
 
       {/* Achievements Section */}

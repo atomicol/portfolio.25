@@ -99,73 +99,92 @@
       "current": true
     }
   ],
-  "skills": {
-    "languages": [
-      {
-        "name": "C++",
-        "level": 4
-      },
-      {
-        "name": "C#",
-        "level": 4
-      },
-      {
-        "name": "Go",
-        "level": 3
-      },
-      {
-        "name": "TypeScript",
-        "level": 3
-      },
-      {
-        "name": "Bash",
-        "level": 3
-      }
-    ],
-    "web": [
-      {
-        "name": "HTML5",
-        "level": 5
-      },
-      {
-        "name": "CSS3",
-        "level": 4
-      },
-      {
-        "name": "React",
-        "level": 4
-      }
-    ],
-    "databases": [
-      {
-        "name": "SQLite",
-        "level": 4
-      },
-      {
-        "name": "MySQL",
-        "level": 4
-      },
-      {
-        "name": "PostgreSQL",
-        "level": 3
-      }
-    ],
-    "tools": [
-      {
-        "name": "Git",
-        "level": 5
-      },
-      {
-        "name": "Linux",
-        "level": 4
-      },
-      {
-        "name": "Docker",
-        "level": 3
-      }
-    ],
-    "concepts": []
-  },
+  "skills": [
+    {
+      "category": "Backend",
+      "items": [
+        {
+          "name": "Go",
+          "proficiency": "Hands-on"
+        },
+        {
+          "name": "REST APIs",
+          "proficiency": "Hands-on"
+        },
+        {
+          "name": "C# / .NET",
+          "proficiency": "Proficient"
+        }
+      ]
+    },
+    {
+      "category": "Frontend",
+      "items": [
+        {
+          "name": "React",
+          "proficiency": "Proficient"
+        },
+        {
+          "name": "TypeScript",
+          "proficiency": "Hands-on"
+        },
+        {
+          "name": "HTML",
+          "proficiency": "Advanced"
+        },
+        {
+          "name": "CSS",
+          "proficiency": "Proficient"
+        }
+      ]
+    },
+    {
+      "category": "Data",
+      "items": [
+        {
+          "name": "PostgreSQL",
+          "proficiency": "Hands-on"
+        },
+        {
+          "name": "Redis",
+          "proficiency": "Hands-on"
+        },
+        {
+          "name": "SQLite",
+          "proficiency": "Proficient"
+        },
+        {
+          "name": "MySQL",
+          "proficiency": "Proficient"
+        },
+        {
+          "name": "SQL Server",
+          "proficiency": "Hands-on"
+        }
+      ]
+    },
+    {
+      "category": "Development tools",
+      "items": [
+        {
+          "name": "Git",
+          "proficiency": "Advanced"
+        },
+        {
+          "name": "Linux",
+          "proficiency": "Proficient"
+        },
+        {
+          "name": "Docker",
+          "proficiency": "Hands-on"
+        },
+        {
+          "name": "Bash",
+          "proficiency": "Hands-on"
+        }
+      ]
+    }
+  ],
   "education": [
     {
       "id": "saint-peters",

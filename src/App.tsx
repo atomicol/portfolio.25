@@ -1,4 +1,4 @@
-import { HamburgerMenuIcon } from "@radix-ui/react-icons";
+import { Cross2Icon, HamburgerMenuIcon } from "@radix-ui/react-icons";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import portrait from "./assets/navbar-portrait.jpg";
@@ -53,6 +53,14 @@ export default function App({ children }: { children: ReactNode }) {
           <Link to="/" className={styles.brand} onClick={() => setMenuOpen(false)}>
             {personal.fullName}
           </Link>
+          <Link
+            to="/"
+            className={styles.avatar}
+            aria-label={`${personal.fullName} home`}
+            onClick={() => setMenuOpen(false)}
+          >
+            <img src={portrait} width={314} height={552} alt="" />
+          </Link>
           <button
             ref={menuButton}
             className={styles.menuButton}
@@ -62,7 +70,11 @@ export default function App({ children }: { children: ReactNode }) {
             aria-label="Toggle navigation"
             onClick={() => setMenuOpen((open) => !open)}
           >
-            <HamburgerMenuIcon aria-hidden="true" />
+            {menuOpen ? (
+              <Cross2Icon aria-hidden="true" />
+            ) : (
+              <HamburgerMenuIcon aria-hidden="true" />
+            )}
           </button>
           <nav id="main-navigation" className={styles.nav} aria-label="Main navigation">
             {navigation.map(({ label, to }) => (
@@ -72,9 +84,6 @@ export default function App({ children }: { children: ReactNode }) {
             ))}
           </nav>
         </div>
-        <Link to="/" className={styles.avatar} aria-label={`${personal.fullName} home`}>
-          <img src={portrait} width={314} height={552} alt="" />
-        </Link>
       </header>
       <main
         ref={main}
